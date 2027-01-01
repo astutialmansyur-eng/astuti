@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#312e81">
+<title>Game Sambung Kata</title>
+<style>
+:root{--ink:#25204b;--muted:#6b6885;--purple:#6d28d9;--lav:#ede9fe;--bg:#f7f6ff;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#312e81,#6d28d9);color:white;padding:26px 20px 48px}
+.nav{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+.logo{width:42px;height:42px;border-radius:14px;background:#ffffff24;display:grid;place-items:center;font-size:23px}
+.nav small{opacity:.8}
+.hero{max-width:1050px;margin:32px auto 0}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 12px}
+.hero p{margin:0;color:#e9e4ff;max-width:570px;line-height:1.6}
+main{max-width:1050px;margin:-24px auto 50px;padding:0 18px}
+.panel{background:white;border:1px solid #e8e5f5;border-radius:22px;padding:24px;box-shadow:0 14px 40px #312e8110}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+h2{font-size:1.35rem;margin:0 0 5px}
+.sub{color:var(--muted);font-size:.94rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.game-card{border:1px solid #e9e6f5;background:#fff;border-radius:17px;padding:18px;text-align:left;cursor:pointer;transition:.18s;min-height:145px;color:var(--ink)}
+.game-card:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 8px 22px #6d28d912}
+.game-card:focus-visible,button:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
+.game-icon{width:44px;height:44px;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-size:23px;margin-bottom:12px}
+.game-card strong{display:block;font-size:1.03rem;margin-bottom:5px}
+.game-card span:last-child{font-size:.86rem;color:var(--muted)}
+.tag{display:inline-block;margin-top:11px;padding:5px 9px;border-radius:99px;background:#f1f5f9;color:#64748b;font-size:.72rem;font-weight:700}
+.tag.ready{background:#dcfce7;color:#166534}
+.hidden{display:none!important}
+button.primary,.back{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:white;font-weight:700;cursor:pointer}
+.back{background:#f1edff;color:#5b21b6}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.frame-wrap{overflow:hidden;border-radius:14px;border:1px solid #e8e5f5;background:#faf9ff}
+iframe{display:block;width:100%;height:min(700px,78vh);min-height:520px;border:0}
+.notice{margin-top:13px;background:#f5f3ff;border-radius:12px;padding:12px 14px;color:#514879;font-size:.88rem;line-height:1.5}
+footer{text-align:center;color:#85819b;font-size:.83rem;padding:0 16px 30px}
+@media(max-width:600px){header{padding:20px 17px 43px}.hero{margin-top:25px}.panel{padding:17px;border-radius:18px}.section-head{align-items:start;flex-direction:column}iframe{min-height:480px;height:70vh}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand"><div class="logo">🧩</div><div>GAME SAMBUNG KATA<br><small>Belajar • Bermain • Berpikir</small></div></div>
+    <small>Ruang bermain edukatif</small>
+  </div>
+  <div class="hero">
+    <h1>Asah pikiran,<br>serunya tanpa batas!</h1>
+    <p>Selamat datang di Game Sambung Kata. Pilih permainan dan nikmati tantangan seru untuk melatih bahasa, kreativitas, serta pengetahuan.</p>
+  </div>
+</header>
+<main>
+  <section id="home" class="panel">
+    <div class="section-head"><div><h2>Pilih permainan</h2><p class="sub">Mulai dari permainan yang tersedia.</p></div></div>
+    <div class="grid">
+      <button class="game-card" id="open-word">
+        <span class="game-icon">🔤</span><strong>Sambung Kata</strong>
+        <span>Susun dan sambungkan kata dalam tantangan seru.</span>
+        <span class="tag ready">Sudah tersedia · Mainkan</span>
+      </button>
+      <button class="game-card" type="button" data-coming="Tebak Gambar">
+        <span class="game-icon">🖼️</span><strong>Tebak Gambar</strong>
+        <span>Uji ketelitian dengan petunjuk visual.</span>
+        <span class="tag">Segera hadir</span>
+      </button>
+      <button class="game-card" type="button" data-coming="Susun Huruf">
+        <span class="game-icon">🧠</span><strong>Susun Huruf</strong>
+        <span>Rangkai huruf acak menjadi kata yang tepat.</span>
+        <span class="tag">Segera hadir</span>
+      </button>
+      <button class="game-card" type="button" data-coming="Kuis Pengetahuan Umum">
+        <span class="game-icon">💡</span><strong>Kuis Pengetahuan</strong>
+        <span>Jawab pertanyaan dan tambah wawasan.</span>
+        <span class="tag">Segera hadir</span>
+      </button>
+      <button class="game-card" type="button" data-coming="Tebak Kata">
+        <span class="game-icon">💬</span><strong>Tebak Kata</strong>
+        <span>Temukan kata dari petunjuk yang tersedia.</span>
+        <span class="tag">Segera hadir</span>
+      </button>
+      <button class="game-card" type="button" data-coming="Tantangan Bahasa Indonesia">
+        <span class="game-icon">📚</span><strong>Tantangan Bahasa</strong>
+        <span>Jelajahi kosakata dan permainan bahasa.</span>
+        <span class="tag">Segera hadir</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="play" class="panel hidden">
+    <div class="game-top">
+      <div><h2>🔤 Menara Kata Ceria</h2><p class="sub">Permainan Sambung Kata dari Padlet Arcade</p></div>
+      <button class="back" id="back-home">← Menu utama</button>
+    </div>
+    <div class="frame-wrap">
+      <iframe
+        src="https://arcade.padlet.com/game/qpAYqP07pD?embed=1"
+        title="Menara Kata Ceria - Padlet Arcade"
+        allow="fullscreen"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+    <div class="notice">Jika permainan tidak muncul, buka game langsung melalui <a href="https://arcade.padlet.com/game/qpAYqP07pD?link_shared=1" target="_blank" rel="noopener noreferrer">tautan Padlet Arcade</a>. Beberapa pengaturan browser atau izin embed dari platform dapat membatasi tampilan di dalam halaman ini.</div>
+  </section>
+</main>
+<footer>Game Sambung Kata · Aplikasi edukasi interaktif</footer>
+<script>
+const home=document.getElementById('home');
+const play=document.getElementById('play');
+function showPlay(){home.classList.add('hidden');play.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function showHome(){play.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('open-word').addEventListener('click',showPlay);
+document.getElementById('back-home').addEventListener('click',showHome);
+document.querySelectorAll('[data-coming]').forEach(button=>button.addEventListener('click',()=>alert(button.dataset.coming+' akan ditambahkan pada pembaruan berikutnya.')));
+</script>
+</body>
+</html>
